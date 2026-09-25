@@ -36,6 +36,7 @@ solc --bin --abi SealedBidAuction.sol
 - Unrevealed deposits are not slashed in this learning version; the bidder can withdraw after finalization.
 - The winner can withdraw deposit - winning amount.
 - Direct ETH transfers to the contract are rejected.
+- Use a random 32-byte salt; a reused salt with a low amount is easier to guess.
 - This is not audited and should not hold real value.
 
 ## Checks
