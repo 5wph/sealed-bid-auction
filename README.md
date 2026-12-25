@@ -30,6 +30,13 @@ The script writes ABI and bytecode to build/ and needs solc on PATH. You can als
 solc --bin --abi SealedBidAuction.sol
 ```
 
+## Reveal walkthrough
+1. Pick a bid amount and a random 32-byte salt.
+2. Compute the commitment with commitmentFor(amount, salt, yourAddress).
+3. Send bid(commitment) with a deposit at least as large as the amount.
+4. After bidding closes, call reveal(amount, salt) from the same address.
+5. After finalization, call withdrawRefund if you have a refund.
+
 ## Edge cases to remember
 - A bidder must reveal from the same address that placed the bid.
 - The deposit must be at least the revealed amount, otherwise reveal reverts.
